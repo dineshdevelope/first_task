@@ -34,83 +34,92 @@ export default function FocasLanding() {
       [name]: value,
     }));
   };
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbxPOM_KdCL5ju609kajS7DRtvgAwYe9i2c74hMRIrmkcU9CROZkcry01t1NonjUqin9cw/exec";
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const {
-      student_name,
-      whatsapp_number,
-      email,
-      previous_attempt,
-      attempts,
-      city,
-      level,
-    } = formData;
+  const {
+    student_name,
+    whatsapp_number,
+    email,
+    previous_attempt,
+    attempts,
+    city,
+    level,
+  } = formData;
 
-    if (
-      !student_name ||
-      !whatsapp_number ||
-      !email ||
-      !previous_attempt ||
-      !attempts ||
-      !city ||
-      !level
-    ) {
-      alert("All fields are required!");
-      return;
-    }
+  // ✅ Basic validations (optional but recommended)
+  if (
+    !student_name ||
+    !whatsapp_number ||
+    !email ||
+    !previous_attempt ||
+    !attempts ||
+    !city ||
+    !level
+  ) {
+    alert("All fields are required!");
+    return;
+  }
 
-    if (!/^\d+$/.test(whatsapp_number)) {
-      alert("WhatsApp number must contain only digits.");
-      return;
-    }
+  if (!/^\d+$/.test(whatsapp_number)) {
+    alert("WhatsApp number must contain only digits.");
+    return;
+  }
 
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      alert("Invalid email address.");
-      return;
-    }
+  if (!/^\S+@\S+\.\S+$/.test(email)) {
+    alert("Invalid email address.");
+    return;
+  }
 
-    setIsSubmitting(true);
+  setIsSubmitting(true);
 
-    try {
-      const formDataObj = new FormData();
-      Object.keys(formData).forEach((key) => {
-        formDataObj.append(key, formData[key]);
-      });
-      formDataObj.append("country_code", "91");
+  try {
+    const body = new FormData();
+    body.append("student_name", student_name);
+    body.append("whatsapp_number", whatsapp_number);
+    body.append("email", email);
+    body.append("previous_attempt", previous_attempt);
+    body.append("attempts", attempts);
+    body.append("city", city);
+    body.append("level", level);
 
-      const response = await fetch("https://focasedu.com/submit.php", {
-        method: "POST",
-        body: formDataObj,
-      });
+    await fetch(API_URL, {
+      method: "POST",
+      mode: "no-cors",      // avoids CORS issues
+      body,                 // no custom headers
+    });
 
-      const data = await response.json();
+    // We can't read the response in no-cors mode, but Apps Script will receive it.
 
-      if (data.success) {
-        setIsPopupOpen(false);
-        setFormData({
-          student_name: "",
-          whatsapp_number: "",
-          email: "",
-          previous_attempt: "",
-          attempts: "",
-          city: "",
-          level: "",
-        });
-        window.location.href = `https://focasedu.com/success?whatsapp_number=${encodeURIComponent(
-          "91 " + whatsapp_number
-        )}&level=${encodeURIComponent(level)}`;
-      } else {
-        alert("Submission failed: " + data.message);
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      alert("An error occurred. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+    setIsPopupOpen(false);
+    setFormData({
+      student_name: "",
+      whatsapp_number: "",
+      email: "",
+      previous_attempt: "",
+      attempts: "",
+      city: "",
+      level: "",
+    });
+
+    const redirectUrl = `https://focasedu.com/success?whatsapp_number=${encodeURIComponent(
+      "91 " + whatsapp_number
+    )}&level=${encodeURIComponent(level)}`;
+
+    window.location.href = redirectUrl;
+  } catch (error) {
+    console.error("Error:", error);
+    alert("An error occurred. Please try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
+
+
 
   const benefits = [
     {
