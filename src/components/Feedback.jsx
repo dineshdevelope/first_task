@@ -1,14 +1,7 @@
 import React, { useState } from "react";
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 
-interface Testimonial {
-  student: string;
-  batch: string;
-  Userimage: string;
-  feedback: string;
-}
-
-const testimonials: Testimonial[] = [
+const testimonials = [
   {
     student: "Yashika",
     batch: "2024",
@@ -46,12 +39,7 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-const TestimonialCard: React.FC<Testimonial> = ({
-  student,
-  batch,
-  Userimage,
-  feedback,
-}) => {
+const TestimonialCard = ({ student, batch, Userimage, feedback }) => {
   return (
     <div className="w-full max-w-2xl bg-white border border-black rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row gap-5 sm:gap-7 items-stretch mx-auto">
       {/* Bigger Image */}
@@ -85,7 +73,7 @@ const TestimonialCard: React.FC<Testimonial> = ({
   );
 };
 
-const Feedback: React.FC = () => {
+const Feedback = () => {
   // one-by-one slide index
   const [currentIndex, setCurrentIndex] = useState(0);
 

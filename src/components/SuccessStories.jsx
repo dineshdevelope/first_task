@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { IoPlay, IoChevronBack, IoChevronForward, IoClose } from "react-icons/io5";
 
-interface Story {
-  name: string;
-  certificate: string;
-  video: string;
-}
-
-const stories: Story[] = [
+const stories = [
   {
     name: "Gayathri",
     certificate: "images/certificate.png",
@@ -40,10 +34,10 @@ const stories: Story[] = [
   },
 ];
 
-const SuccessStories: React.FC = () => {
+const SuccessStories = () => {
   const [itemsPerPage, setItemsPerPage] = useState(1); // 1 on mobile, 2 on desktop
   const [currentPage, setCurrentPage] = useState(0);
-  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
 
   // Decide how many videos per page based on screen width
   useEffect(() => {
@@ -61,7 +55,7 @@ const SuccessStories: React.FC = () => {
   }, []);
 
   // Group stories into pages
-  const pages: Story[][] = [];
+  const pages = [];
   for (let i = 0; i < stories.length; i += itemsPerPage) {
     pages.push(stories.slice(i, i + itemsPerPage));
   }
@@ -76,7 +70,7 @@ const SuccessStories: React.FC = () => {
     setCurrentPage((prev) => (prev > 0 ? prev - 1 : prev));
   };
 
-  const openVideo = (videoUrl: string) => setSelectedVideo(videoUrl);
+  const openVideo = (videoUrl) => setSelectedVideo(videoUrl);
   const closeVideo = () => setSelectedVideo(null);
 
   return (
